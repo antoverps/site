@@ -4,7 +4,7 @@ date: 2026-11-23
 lastmod: 2026-11-23
 draft: false
 manual: true
-description: "68 vagas ativas em Engenharia Civil — Catalão, Goiás e Brasil. Edição de 23/11/2026."
+description: "66 vagas ativas em Engenharia Civil — Catalão, Goiás e Brasil. Edição de 23/11/2026."
 categories:
 - Vaga
 tags:
@@ -46,7 +46,7 @@ image_alt: "Boletim de Vagas de Engenharia Civil — 23/11/2026"
 <strong>Atualizado em 23 de novembro de 2026.</strong> Levantamento semanal (toda segunda-feira) de vagas em Engenharia Civil, de todos os níveis — obras, saneamento, recursos hídricos, ambiental, barragens, geotecnia e infraestrutura. Prioridade: <strong>Catalão</strong>, depois <strong>Goiás</strong> e <strong>Brasil</strong>. Cada link foi aberto e conferido na data acima; ainda assim, confirme prazo e requisitos na página oficial antes de se candidatar.
 </div>
 
-<div class="vg-summary"><a href="#catalao"><b>9</b>Catalão e região</a><a href="#goias"><b>30</b>Goiás (e entorno do DF)</a><a href="#brasil"><b>12</b>Brasil: trainees e concursos</a><a href="#estagio"><b>17</b>Estágios</a></div>
+<div class="vg-summary"><a href="#catalao"><b>9</b>Catalão e região</a><a href="#goias"><b>28</b>Goiás (e entorno do DF)</a><a href="#brasil"><b>12</b>Brasil: trainees e concursos</a><a href="#estagio"><b>17</b>Estágios</a></div>
 
 <section class="vg-sec" id="catalao">
 <h2>Catalão e região</h2>
@@ -219,13 +219,6 @@ image_alt: "Boletim de Vagas de Engenharia Civil — 23/11/2026"
 <p class="vg-note">Verificada em 23/11/2026.</p>
 </article>
 <article class="vg-card">
-<header><h4>Assistente de Engenharia (2 vagas)</h4><p class="vg-emp">Engertal Construtora</p></header>
-<dl class="vg-meta"><div><dt>Local</dt><dd>São Sebastião/DF</dd></div><div><dt>Nível / público</dt><dd>Pede experiência com patologias e atendimento ao cliente</dd></div><div><dt>Regime / salário</dt><dd>PJ, R$ 4.000, 7h–17h, alimentação no local</dd></div><div><dt>Publicação</dt><dd>10/11/2026</dd></div></dl>
-<p><strong>Requisitos:</strong> Engenharia Civil.</p>
-<div class="vg-actions"><a class="vg-btn" href="https://br.linkedin.com/jobs/view/assistente-de-engenheiro-at-engertal-construtora-4487493669" target="_blank" rel="noopener">Candidatar-se ↗</a></div>
-<p class="vg-note">Verificada em 16/11/2026.</p>
-</article>
-<article class="vg-card">
 <header><h4>Assistente de Engenharia</h4><p class="vg-emp">Empregare (empresa cliente)</p></header>
 <dl class="vg-meta"><div><dt>Local</dt><dd>Paranoá/DF</dd></div><div><dt>Nível / público</dt><dd>Pede experiência em levantamento de dados e projetos</dd></div><div><dt>Regime / salário</dt><dd>CLT, 7h–17h, VA e VT</dd></div><div><dt>Publicação</dt><dd>05/11/2026</dd></div></dl>
 <p><strong>Requisitos:</strong> Engenharia Civil, Elétrica ou Mecânica; AutoCAD, SketchUp e SolidWorks.</p>
@@ -245,13 +238,6 @@ image_alt: "Boletim de Vagas de Engenharia Civil — 23/11/2026"
 <p><strong>Atividades:</strong> Apoio no acompanhamento de obras, reformas e manutenção, documentação e visitas técnicas.</p><p><strong>Requisitos:</strong> Engenharia Civil em andamento e vivência prévia em obra.</p>
 <div class="vg-actions"><a class="vg-btn" href="https://br.linkedin.com/jobs/view/assistente-de-engenharia-at-jobbol-4489799049" target="_blank" rel="noopener">Candidatar-se ↗</a></div>
 <p class="vg-note">Verificada em 23/11/2026.</p>
-</article>
-<article class="vg-card">
-<header><span class="vg-badge">Estágio conta</span><h4>Assistente de Engenharia Civil</h4><p class="vg-emp">Jobbol (cliente Opus Inc.)</p></header>
-<dl class="vg-meta"><div><dt>Local</dt><dd>Goiânia/GO (Setor Bueno)</dd></div><div><dt>Nível / público</dt><dd>Nível inicial; pede experiência como estagiário, técnico ou assistente de obras</dd></div><div><dt>Regime / salário</dt><dd>Efetivo, presencial; salário na entrevista; assistência médica, refeição, VT e Wellhub</dd></div><div><dt>Publicação</dt><dd>26/10/2026</dd></div></dl>
-<p><strong>Atividades:</strong> Apoio no acompanhamento de obras, medições, conferência de materiais e documentação técnica.</p><p><strong>Requisitos:</strong> Engenharia Civil (em andamento desejável) ou técnico em edificações com vivência em obra.</p>
-<div class="vg-actions"><a class="vg-btn" href="https://br.linkedin.com/jobs/view/assistente-de-engenharia-civil-at-jobbol-4482758278" target="_blank" rel="noopener">Candidatar-se ↗</a></div>
-<p class="vg-note">Verificada em 16/11/2026.</p>
 </article>
 <article class="vg-card">
 <header><h4>Analista de Obras</h4><p class="vg-emp">Empregare (empresa cliente)</p></header>
