@@ -24,7 +24,7 @@ import json
 import re
 import shutil
 import subprocess
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,6 +70,48 @@ def total(data: dict) -> int:
     return sum(len(s["vagas"]) for s in data["secoes"])
 
 
+# --------------------------------------------------------------------------- prioridade
+
+URGENTE_DIAS = 7  # prazo de inscrição dentro desta janela => "encerra esta semana"
+
+
+def links_anteriores(atual: str) -> set[str]:
+    """Links de vaga já publicados em edições anteriores à atual."""
+    vistos: set[str] = set()
+    for p in BLOG.glob("boletim-vagas-*.md"):
+        m = re.fullmatch(r"boletim-vagas-(\d{4}-\d{2}-\d{2})\.md", p.name)
+        if not m or m[1] >= atual:
+            continue
+        for href in re.findall(r'class="vg-btn" href="([^"]+)"', p.read_text(encoding="utf-8")):
+            vistos.add(html.unescape(href).strip())
+    return vistos
+
+
+def priorizar(data: dict) -> dict:
+    """Ordena cada seção: 1) encerra nos próximos 7 dias, 2) nova nesta edição,
+    3) já anunciada antes; dentro de cada grupo vale a coluna Ordem."""
+    d = data["atualizado_em"]
+    limite = (date.fromisoformat(d) + timedelta(days=URGENTE_DIAS)).isoformat()
+    vistos = links_anteriores(d)
+    for s in data["secoes"]:
+        for v in s["vagas"]:
+            prazo = v.get("prazo", "")
+            v["_urgente"] = bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", prazo)) and d <= prazo <= limite
+            v["_nova"] = bool(vistos) and v.get("link", "").strip() not in vistos
+        s["vagas"].sort(key=lambda v: (0, v["prazo"], 0) if v["_urgente"]
+                        else (1 if v["_nova"] else 2, "", v.get("_ordem", 999.0)))
+    return data
+
+
+def selo(v: dict) -> str:
+    """Selo curto de prioridade (vazio para vagas já anunciadas)."""
+    if v.get("_urgente"):
+        return f"Encerra {br(v['prazo'])[:5]}"
+    if v.get("_nova"):
+        return "Nova"
+    return ""
+
+
 # --------------------------------------------------------------------------- post
 
 def card(v: dict) -> str:
@@ -89,7 +131,12 @@ def card(v: dict) -> str:
         btns.append(f'<a class="vg-btn" href="{e(v["link"])}" target="_blank" rel="noopener">{e(v.get("link_label", "Candidatar-se"))} ↗</a>')
     if v.get("email"):
         btns.append(f'<a class="vg-btn vg-btn-alt" href="mailto:{e(v["email"])}">{e(v["email"])}</a>')
-    badge = f'<span class="vg-badge">{e(v["destaque"])}</span>' if v.get("destaque") else ""
+    badge = ""
+    if selo(v):
+        cls = "vg-urg" if v.get("_urgente") else "vg-new"
+        badge += f'<span class="vg-badge {cls}">{e(selo(v))}</span> '
+    if v.get("destaque"):
+        badge += f'<span class="vg-badge">{e(v["destaque"])}</span>'
     nota = f'<p class="vg-note">{e(v["verificacao"])}</p>' if v.get("verificacao") else ""
     return f"""<article class="vg-card">
 <header>{badge}<h4>{e(v["cargo"])}</h4><p class="vg-emp">{e(v["empresa"])}</p></header>
@@ -112,6 +159,8 @@ CSS = """<style>
 .vg-card h4{margin:.2rem 0 0;font-size:1.08rem}
 .vg-emp{margin:0;color:#087944;font-weight:600}
 .vg-badge{display:inline-block;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;background:#087944;color:#fff;border-radius:999px;padding:.12rem .55rem}
+.vg-badge.vg-new{background:#f2b705;color:#1b1b1b}
+.vg-badge.vg-urg{background:#c0392b;color:#fff}
 .vg-meta{display:grid;grid-template-columns:1fr 1fr;gap:.35rem .8rem;margin:.3rem 0;font-size:.86rem}
 .vg-meta dt{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;opacity:.6;font-weight:600}
 .vg-meta dd{margin:0}
@@ -245,6 +294,8 @@ h2{font-size:64px;line-height:1.05;font-weight:800;margin-top:10px}
 .deco{position:absolute;right:-60px;top:-60px;width:420px;height:420px;border:6px solid rgba(132,214,167,.18);border-radius:50%}
 .deco2{position:absolute;right:60px;top:60px;width:180px;height:180px;border:6px solid rgba(132,214,167,.25);border-radius:50%}
 .count{position:absolute;right:78px;top:80px;font-size:26px;color:#84d6a7}
+.tag{display:inline-block;font-size:19px;font-weight:800;letter-spacing:2px;text-transform:uppercase;border-radius:999px;padding:3px 14px;margin-right:12px;vertical-align:4px;background:#f2b705;color:#1b1b1b}
+.tag.urg{background:#ff6b5b;color:#fff}
 </style></head><body><div class="deco"></div><div class="deco2"></div>{body}</body></html>"""
 
 
@@ -252,7 +303,25 @@ def ig_item(v: dict) -> str:
     extra = v.get("ig_resumo") or v.get("local", "")
     if v.get("prazo"):
         extra += f" · até {br(v['prazo'])}"
-    return f'<div class="item"><b>{e(v["cargo"])} — {e(v["empresa"])}</b><span>{e(extra)}</span></div>'
+    tag = ""
+    if selo(v):
+        tag = f'<i class="tag{" urg" if v.get("_urgente") else ""}">{e(selo(v))}</i>'
+    return f'<div class="item"><b>{tag}{e(v["cargo"])} — {e(v["empresa"])}</b><span>{e(extra)}</span></div>'
+
+
+def caber(vs: list[dict], altura: int, maximo: int) -> list[dict]:
+    """Pega vagas em ordem enquanto couberem na altura (px) do quadro, para o rodapé
+    nunca ser cortado: ~52 caracteres por linha de título, 37 px por linha + 83 px fixos."""
+    import math
+    out, usado = [], 0
+    for v in vs[:maximo]:
+        n = len(f'{v["cargo"]} — {v["empresa"]}') + (12 if selo(v) else 0)
+        h = 83 + 37 * math.ceil(n / 52) + (18 if out else 0)
+        if usado + h > altura:
+            break
+        out.append(v)
+        usado += h
+    return out or vs[:1]
 
 
 def foot(d: str) -> str:
@@ -266,9 +335,14 @@ def render_ig(data: dict) -> dict[str, str]:
     secs = data["secoes"]
     pages: dict[str, str] = {}
     # Capa (imagem principal)
-    destaques = [v for s in secs for v in s["vagas"] if v.get("destaque")][:4]
+    # Capa: no máximo 1 vaga que encerra na semana, depois as novas (na ordem das seções),
+    # completando com as demais.
+    todas = [v for s in secs for v in s["vagas"]]
+    destaques = [v for v in todas if v.get("_urgente")][:1]
+    destaques += [v for v in todas if v.get("_nova") and not v.get("_urgente")][: 4 - len(destaques)]
     if len(destaques) < 4:
-        destaques += [v for s in secs for v in s["vagas"] if v not in destaques][: 4 - len(destaques)]
+        destaques += [v for v in todas if v not in destaques][: 4 - len(destaques)]
+    destaques = caber(destaques, 575, 4)
     body = (f'<div class="kick">BOLETIM SEMANAL DE VAGAS</div>'
             f'<h1>Engenharia<br>Civil</h1>'
             f'<div class="sub">Todos os níveis · obras, saneamento,<br>hídricos, geotecnia e infraestrutura</div>'
@@ -278,8 +352,9 @@ def render_ig(data: dict) -> dict[str, str]:
     # Um slide por seção (carrossel)
     for i, s in enumerate(secs, start=2):
         vs = s["vagas"]
-        shown = vs[:6]
-        more = f'<div class="sub" style="font-size:28px;margin-top:18px">+ {len(vs) - 6} vagas no site</div>' if len(vs) > 6 else ""
+        shown = caber(vs, 930, 6)
+        more = (f'<div class="sub" style="font-size:28px;margin-top:18px">+ {len(vs) - len(shown)} vagas no site</div>'
+                if len(vs) > len(shown) else "")
         body = (f'<div class="count">{i}/{len(secs) + 1}</div>'
                 f'<div class="kick">VAGAS · {e(s.get("kick", s["titulo"]).upper())}</div>'
                 f'<h2>{e(s["titulo"])}</h2>'
@@ -297,6 +372,16 @@ def render_caption(data: dict) -> str:
         f"Separei {n} vagas ATIVAS em Engenharia Civil: estágio, assistente de engenharia, trainee, júnior, pleno e concursos — obras, saneamento, recursos hídricos, ambiental, geotecnia e infraestrutura. Todos os links foram conferidos hoje. 👇",
         "",
     ]
+    todas = [v for s in data["secoes"] for v in s["vagas"]]
+    novas = sum(1 for v in todas if v.get("_nova"))
+    urg = sum(1 for v in todas if v.get("_urgente"))
+    partes = []
+    if novas:
+        partes.append(f"🆕 {novas} novas nesta edição")
+    if urg:
+        partes.append(f"⏰ {urg} encerram nos próximos 7 dias")
+    if partes:
+        lines += [" · ".join(partes), ""]
     icons = {"catalao": "📍", "goias": "🟢", "brasil": "🇧🇷", "estagio": "🎓"}
     tail = [
         "🔗 Descrição, requisitos e link de candidatura de cada vaga: LINK NA BIO (Atualizações → Boletim de Vagas)",
@@ -312,7 +397,8 @@ def render_caption(data: dict) -> str:
     def short(v: dict) -> str:
         emp = re.sub(r"\s*\(.*?\)", "", v["empresa"])
         prazo = f" · até {br(v['prazo'])[:5]}" if v.get("prazo") else ""
-        return f"• {emp} — {v.get('ig_resumo') or v.get('local', '')}{prazo}"
+        marca = "⏰" if v.get("_urgente") else "🆕" if v.get("_nova") else "•"
+        return f"{marca} {emp} — {v.get('ig_resumo') or v.get('local', '')}{prazo}"
 
     # Instagram aceita até 2.200 caracteres: reduz o nº de itens por seção até caber.
     for limit in (99, 8, 6, 5, 4, 3):
@@ -324,7 +410,7 @@ def render_caption(data: dict) -> str:
                 body.append(f"+ {len(s['vagas']) - limit} no site")
             body.append("")
         text = "\n".join(lines + body + tail) + "\n"
-        if len(text) <= 2200:
+        if len(text.encode("utf-16-le")) // 2 <= 2200:  # emojis contam em dobro no app
             return text
     return text
 
@@ -464,6 +550,7 @@ def main() -> int:
         print(f"Vagas lidas do CSV local: {total(data)}")
     else:
         data = load_data(not args.sem_planilha)
+    priorizar(data)
     d = data["atualizado_em"]
     post, cover = post_path(d), cover_path(d)
     post.write_text(render_post(data), encoding="utf-8")
