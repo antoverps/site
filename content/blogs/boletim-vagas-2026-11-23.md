@@ -16,6 +16,9 @@ tags:
 image: images/updates/boletim-vagas-2026-11-23.svg
 image_alt: "Boletim de Vagas de Engenharia Civil — 23/11/2026"
 ---
+<!-- boletim-arquivado -->
+<div class="vg-intro" style="border-left-color:#b7791f;background:rgba(183,121,31,.08)"><strong>Edição de arquivo (23/11/2026).</strong> Esta é uma edição anterior do boletim, mantida como registro. Algumas vagas podem ter sido encerradas depois desta data. <a href="https://antoverps.github.io/site/blogs/boletim-vagas-engenharia-civil/">Veja o boletim mais recente →</a></div>
+
 
 <style>
 .vg-intro{padding:1rem 1.2rem;border-left:4px solid #087944;background:rgba(8,121,68,.07);border-radius:.5rem;margin-bottom:1.5rem}
