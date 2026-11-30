@@ -279,6 +279,7 @@ def render_cover(data: dict) -> str:
 IG_BASE = """<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1350px;overflow:hidden}
+html{background:#087944}
 body{font-family:'Segoe UI',Arial,sans-serif;background:linear-gradient(150deg,#071b13 0%,#0a3d25 55%,#087944 100%);color:#fff;padding:80px 78px;display:flex;flex-direction:column;position:relative}
 .kick{font-size:28px;letter-spacing:6px;color:#84d6a7;font-weight:600}
 h1{font-size:118px;line-height:1;font-weight:800;margin-top:22px}
@@ -296,6 +297,8 @@ h2{font-size:64px;line-height:1.05;font-weight:800;margin-top:10px}
 .count{position:absolute;right:78px;top:80px;font-size:26px;color:#84d6a7}
 .tag{display:inline-block;font-size:19px;font-weight:800;letter-spacing:2px;text-transform:uppercase;border-radius:999px;padding:3px 14px;margin-right:12px;vertical-align:4px;background:#f2b705;color:#1b1b1b}
 .tag.urg{background:#ff6b5b;color:#fff}
+.item.cta{display:flex;align-items:center;gap:26px;padding:28px 30px}
+.item.cta em{font-style:normal;font-size:54px;line-height:1}
 </style></head><body><div class="deco"></div><div class="deco2"></div>{body}</body></html>"""
 
 
@@ -307,6 +310,13 @@ def ig_item(v: dict) -> str:
     if selo(v):
         tag = f'<i class="tag{" urg" if v.get("_urgente") else ""}">{e(selo(v))}</i>'
     return f'<div class="item"><b>{tag}{e(v["cargo"])} — {e(v["empresa"])}</b><span>{e(extra)}</span></div>'
+
+
+def ganchos(data: dict) -> tuple[int, int, str]:
+    """(nº de novas, nº que encerram em 7 dias, último prazo entre as urgentes DD/MM)."""
+    todas = [v for s in data["secoes"] for v in s["vagas"]]
+    urg = [v["prazo"] for v in todas if v.get("_urgente")]
+    return (sum(1 for v in todas if v.get("_nova")), len(urg), br(max(urg))[:5] if urg else "")
 
 
 def caber(vs: list[dict], altura: int, maximo: int) -> list[dict]:
@@ -343,10 +353,13 @@ def render_ig(data: dict) -> dict[str, str]:
     if len(destaques) < 4:
         destaques += [v for v in todas if v not in destaques][: 4 - len(destaques)]
     destaques = caber(destaques, 575, 4)
-    body = (f'<div class="kick">BOLETIM SEMANAL DE VAGAS</div>'
-            f'<h1>Engenharia<br>Civil</h1>'
-            f'<div class="sub">Todos os níveis · obras, saneamento,<br>hídricos, geotecnia e infraestrutura</div>'
-            f'<div><span class="pill">{n} vagas ativas</span></div>'
+    novas, urg, ate = ganchos(data)
+    titulo = f"{novas} vagas<br>novas" if novas else f"{n} vagas<br>abertas"
+    linha1 = (f"esta semana · {urg} encerram até {ate}" if urg else "esta semana") if novas else         (f"{urg} encerram até {ate}" if urg else "conferidas esta semana")
+    body = (f'<div class="kick">BOLETIM DE VAGAS · ENGENHARIA CIVIL</div>'
+            f'<h1>{titulo}</h1>'
+            f'<div class="sub">{e(linha1)}<br>Estágio, trainee, júnior a sênior e concursos</div>'
+            f'<div><span class="pill">{n} vagas ativas no total</span></div>'
             f'<div class="list">{"".join(ig_item(v) for v in destaques)}</div>' + foot(d))
     pages["01-capa"] = IG_BASE.replace("{body}", body)
     # Um slide por seção (carrossel)
@@ -355,38 +368,52 @@ def render_ig(data: dict) -> dict[str, str]:
         shown = caber(vs, 930, 6)
         more = (f'<div class="sub" style="font-size:28px;margin-top:18px">+ {len(vs) - len(shown)} vagas no site</div>'
                 if len(vs) > len(shown) else "")
-        body = (f'<div class="count">{i}/{len(secs) + 1}</div>'
+        body = (f'<div class="count">{i}/{len(secs) + 2}</div>'
                 f'<div class="kick">VAGAS · {e(s.get("kick", s["titulo"]).upper())}</div>'
                 f'<h2>{e(s["titulo"])}</h2>'
                 f'<div class="list" style="margin-top:36px">{"".join(ig_item(v) for v in shown)}</div>{more}' + foot(d))
         pages[f"0{i}-{s['id']}"] = IG_BASE.replace("{body}", body)
+    # Card final: chamada para salvar, compartilhar e comentar
+    k = len(secs) + 2
+    cta = [("💾", "Salve este post", "os prazos estão nos cards; volte antes de encerrar"),
+           ("📤", "Mande para quem está procurando", "colega de turma, egresso ou grupo da faculdade"),
+           ("💬", "Comente outra área ou engenharia", "diga qual você quer ver no boletim (e sua cidade)"),
+           ("🔔", "Siga @antoverps", "boletim novo toda segunda-feira")]
+    itens = "".join(f'<div class="item cta"><em>{ic}</em><div><b>{e(t)}</b><span>{e(st)}</span></div></div>'
+                    for ic, t, st in cta)
+    body = (f'<div class="count">{k}/{k}</div>'
+            f'<div class="kick">ANTES DE SAIR</div>'
+            f'<h2>Salve, compartilhe<br>e comente</h2>'
+            f'<div class="list" style="margin-top:40px">{itens}</div>' + foot(d))
+    pages[f"0{k}-salve"] = IG_BASE.replace("{body}", body)
     return pages
 
 
 def render_caption(data: dict) -> str:
     d = data["atualizado_em"]
     n = total(data)
+    novas, urg, ate = ganchos(data)
+    # 1ª linha = gancho (o app corta a legenda em ~125 caracteres)
+    if novas:
+        gancho = f"🆕 {novas} vagas novas em Engenharia Civil esta semana"
+    else:
+        gancho = f"🏗️ {n} vagas abertas em Engenharia Civil esta semana"
+    gancho += f" — e {urg} encerram até {ate}." if urg else "."
+    gancho += " Salve e mande pra quem está procurando 👇"
     lines = [
-        f"🏗️ BOLETIM DE VAGAS | ENGENHARIA CIVIL — {br(d)}",
+        gancho,
         "",
-        f"Separei {n} vagas ATIVAS em Engenharia Civil: estágio, assistente de engenharia, trainee, júnior, pleno e concursos — obras, saneamento, recursos hídricos, ambiental, geotecnia e infraestrutura. Todos os links foram conferidos hoje. 👇",
+        f"🏗️ BOLETIM DE VAGAS | ENGENHARIA CIVIL — {br(d)}",
+        f"{n} vagas ativas, de estágio a concurso (obras, saneamento, hídricos, geotecnia e infraestrutura). Links conferidos hoje.",
         "",
     ]
-    todas = [v for s in data["secoes"] for v in s["vagas"]]
-    novas = sum(1 for v in todas if v.get("_nova"))
-    urg = sum(1 for v in todas if v.get("_urgente"))
-    partes = []
-    if novas:
-        partes.append(f"🆕 {novas} novas nesta edição")
-    if urg:
-        partes.append(f"⏰ {urg} encerram nos próximos 7 dias")
-    if partes:
-        lines += [" · ".join(partes), ""]
     icons = {"catalao": "📍", "goias": "🟢", "brasil": "🇧🇷", "estagio": "🎓"}
     tail = [
         "🔗 Descrição, requisitos e link de candidatura de cada vaga: LINK NA BIO (Atualizações → Boletim de Vagas)",
         "",
-        "💬 Quer vagas de outras engenharias ou áreas? Comente aqui qual área você procura — com os pedidos, passo a incluir outras engenharias e áreas a partir do próximo boletim!",
+        "💾 Salve para não perder os prazos e 📤 mande para quem está procurando.",
+        "",
+        "💬 Quer vagas de outra engenharia ou área? Comente qual (e sua cidade) — os pedidos entram nos próximos boletins!",
         "",
         "📅 Toda segunda-feira tem boletim novo: siga @antoverps, ative as notificações e compartilhe com colegas da engenharia! 🏗️",
         "",
@@ -432,6 +459,7 @@ def to_png(browser: str, html_path: Path, png: Path) -> Path:
     with tempfile.TemporaryDirectory() as prof:
         args = ["--headless=new", f"--user-data-dir={prof}", "--no-first-run", "--disable-gpu",
                 "--hide-scrollbars", "--force-device-scale-factor=1", "--window-size=1080,1350",
+                "--virtual-time-budget=3000", "--default-background-color=087944ff",
                 f"--screenshot={png}", html_path.resolve().as_uri()]
         subprocess.run([browser, *args], capture_output=True, timeout=90)
         if not png.exists() and shutil.which("powershell"):
