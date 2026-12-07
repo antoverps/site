@@ -4,7 +4,7 @@ date: 2026-12-07
 lastmod: 2026-12-07
 draft: false
 manual: true
-description: "90 vagas ativas em Engenharia Civil — Catalão, Goiás e Brasil. Edição de 07/12/2026."
+description: "88 vagas ativas em Engenharia Civil — Catalão, Goiás e Brasil. Edição de 07/12/2026."
 categories:
 - Vaga
 tags:
@@ -48,7 +48,7 @@ image_alt: "Boletim de Vagas de Engenharia Civil — 07/12/2026"
 <strong>Atualizado em 7 de dezembro de 2026.</strong> Levantamento semanal (toda segunda-feira) de vagas em Engenharia Civil, de todos os níveis — obras, saneamento, recursos hídricos, ambiental, barragens, geotecnia e infraestrutura. Prioridade: <strong>Catalão</strong>, depois <strong>Goiás</strong> e <strong>Brasil</strong>. Cada link foi aberto e conferido na data acima; ainda assim, confirme prazo e requisitos na página oficial antes de se candidatar.
 </div>
 
-<div class="vg-summary"><a href="#catalao"><b>12</b>Catalão e região</a><a href="#goias"><b>41</b>Goiás (e entorno do DF)</a><a href="#brasil"><b>16</b>Brasil: trainees e concursos</a><a href="#estagio"><b>21</b>Estágios</a></div>
+<div class="vg-summary"><a href="#catalao"><b>12</b>Catalão e região</a><a href="#goias"><b>39</b>Goiás (e entorno do DF)</a><a href="#brasil"><b>16</b>Brasil: trainees e concursos</a><a href="#estagio"><b>21</b>Estágios</a></div>
 
 <section class="vg-sec" id="catalao">
 <h2>Catalão e região</h2>
@@ -256,13 +256,6 @@ image_alt: "Boletim de Vagas de Engenharia Civil — 07/12/2026"
 <p class="vg-note">Verificada em 7/12/2026.</p>
 </article>
 <article class="vg-card">
-<header><h4>Engenheiro(a) de Planejamento Júnior – Infraestrutura Rodoviária</h4><p class="vg-emp">abler Vagas (cliente de infraestrutura)</p></header>
-<dl class="vg-meta"><div><dt>Local</dt><dd>Goiânia/GO</dd></div><div><dt>Nível / público</dt><dd>Júnior</dd></div><div><dt>Regime / salário</dt><dd>PJ, 44h; VR e notebook</dd></div><div><dt>Publicação</dt><dd>13/10/2026</dd></div></dl>
-<p><strong>Atividades:</strong> Planejamento e controle de obras rodoviárias.</p><p><strong>Requisitos:</strong> Engenharia Civil ou de Transportes; AutoCAD, Civil 3D, NBRs e Excel.</p>
-<div class="vg-actions"><a class="vg-btn" href="https://br.linkedin.com/jobs/view/engenheiro-de-planejamento-j%C3%BAnior-infraestrutura-rodovi%C3%A1ria-at-abler-vagas-4471128816" target="_blank" rel="noopener">Candidatar-se ↗</a><a class="vg-btn vg-btn-alt" href="mailto:vaga-393771@vagas.abler.in">vaga-393771@vagas.abler.in</a></div>
-<p class="vg-note">Verificada em 30/11/2026.</p>
-</article>
-<article class="vg-card">
 <header><h4>Assistente de Engenharia Civil (5 vagas)</h4><p class="vg-emp">Bela Mares Incorporações</p></header>
 <dl class="vg-meta"><div><dt>Local</dt><dd>Valparaíso de Goiás/GO</dd></div><div><dt>Nível / público</dt><dd>Experiência de 1–3 anos desejável (não obrigatória)</dd></div><div><dt>Regime / salário</dt><dd>Tempo integral</dd></div><div><dt>Publicação</dt><dd>04/11/2026</dd></div></dl>
 <p><strong>Requisitos:</strong> Superior completo em Engenharia Civil.</p>
@@ -333,13 +326,6 @@ image_alt: "Boletim de Vagas de Engenharia Civil — 07/12/2026"
 <p class="vg-note">Verificada em 7/12/2026.</p>
 </article>
 <article class="vg-card">
-<header><h4>Analista de Planejamento e Controle</h4><p class="vg-emp">MRV&amp;CO</p></header>
-<dl class="vg-meta"><div><dt>Local</dt><dd>Goiânia/GO</dd></div><div><dt>Nível / público</dt><dd>Exige vivência em planejamento, controle de obras e orçamento</dd></div><div><dt>Regime / salário</dt><dd>Tempo integral, presencial; VR, plano de saúde e TotalPass</dd></div><div><dt>Publicação</dt><dd>26/10/2026</dd></div></dl>
-<p><strong>Atividades:</strong> Análise do planejamento e dos indicadores de produção das regionais e padronização de processos.</p><p><strong>Requisitos:</strong> Engenharia ou Arquitetura; MS Project, Excel, Lean/Last Planner e Power BI.</p>
-<div class="vg-actions"><a class="vg-btn" href="https://br.linkedin.com/jobs/view/analista-planejamento-e-controle-goi%C3%A2nia-go-at-mrv-co-4480697771" target="_blank" rel="noopener">Candidatar-se ↗</a></div>
-<p class="vg-note">Verificada em 30/11/2026.</p>
-</article>
-<article class="vg-card">
 <header><h4>Engenheiro(a) Civil – Obras de Postos de Combustível</h4><p class="vg-emp">Resource IT Solutions</p></header>
 <dl class="vg-meta"><div><dt>Local</dt><dd>Goiânia e região/GO (com viagens ao TO)</dd></div><div><dt>Nível / público</dt><dd>Exige experiência em postos de combustível e gestão de vários canteiros</dd></div><div><dt>Regime / salário</dt><dd>PJ; salário não informado; viagens</dd></div><div><dt>Publicação</dt><dd>09/11/2026</dd></div></dl>
 <p><strong>Atividades:</strong> Fiscalização de várias obras civis e rodoviárias, gestão de empreiteiros, orçamentos e compatibilização de projetos.</p><p><strong>Requisitos:</strong> Engenharia Civil, Excel, AutoCAD ou Revit, disponibilidade para viajar.</p>
@@ -365,7 +351,7 @@ image_alt: "Boletim de Vagas de Engenharia Civil — 07/12/2026"
 <dl class="vg-meta"><div><dt>Local</dt><dd>Luziânia/GO (presencial)</dd></div><div><dt>Nível / público</dt><dd>Pleno/sênior; 3–5 anos de experiência valorizados (não obrigatórios)</dd></div><div><dt>Regime / salário</dt><dd>Tempo integral; plano de saúde/odonto, VR, Wellhub e seguro de vida</dd></div><div><dt>Publicação</dt><dd>19/11/2026</dd></div></dl>
 <p><strong>Atividades:</strong> Orçamento e controle de custos em obras de galpões logísticos.</p><p><strong>Requisitos:</strong> Engenharia Civil completa; morar perto da obra ou disponibilidade para alojamento.</p>
 <div class="vg-actions"><a class="vg-btn" href="https://br.linkedin.com/jobs/view/engenheiro-de-custos-at-libercon-engenharia-4491626245" target="_blank" rel="noopener">Candidatar-se ↗</a></div>
-<p class="vg-note">Verificada em 30/11/2026.</p>
+<p class="vg-note">Verificada em 07/12/2026.</p>
 </article>
 <article class="vg-card">
 <header><h4>Engenheiro(a) Civil de Planejamento</h4><p class="vg-emp">Grupo GSA Service</p></header>
@@ -393,7 +379,7 @@ image_alt: "Boletim de Vagas de Engenharia Civil — 07/12/2026"
 <dl class="vg-meta"><div><dt>Local</dt><dd>Goiânia/GO</dd></div><div><dt>Nível / público</dt><dd>Pleno/sênior; exige 4+ anos em obras de subestações ≥ 69 kV</dd></div><div><dt>Regime / salário</dt><dd>CLT, integral; VA, plano de saúde, seguro de vida, TotalPass</dd></div><div><dt>Publicação</dt><dd>26/11/2026</dd></div></dl>
 <p><strong>Atividades:</strong> Coordenação e fiscalização de obras de subestações, vistorias, aprovação de materiais e relatórios.</p><p><strong>Requisitos:</strong> Engenharia Civil ou Elétrica e CNH B.</p>
 <div class="vg-actions"><a class="vg-btn" href="https://br.linkedin.com/jobs/view/analista-de-obras-de-subesta%C3%A7%C3%A3o-at-goi%C3%A2nia-go-2010208001-at-nip-do-brasil-4493886412" target="_blank" rel="noopener">Candidatar-se ↗</a></div>
-<p class="vg-note">Verificada em 30/11/2026.</p>
+<p class="vg-note">Verificada em 07/12/2026.</p>
 </article>
 <article class="vg-card">
 <header><h4>Engenheiro(a) Civil</h4><p class="vg-emp">Transfer Logística</p></header>
