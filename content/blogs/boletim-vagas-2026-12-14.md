@@ -4,7 +4,7 @@ date: 2026-12-14
 lastmod: 2026-12-14
 draft: false
 manual: true
-description: "105 vagas ativas em Engenharia Civil — Catalão, Goiás e Brasil. Edição de 14/12/2026."
+description: "103 vagas ativas em Engenharia Civil — Catalão, Goiás e Brasil. Edição de 14/12/2026."
 categories:
 - Vaga
 tags:
@@ -48,7 +48,7 @@ image_alt: "Boletim de Vagas de Engenharia Civil — 14/12/2026"
 <strong>Atualizado em 14 de dezembro de 2026.</strong> Levantamento semanal (toda segunda-feira) de vagas em Engenharia Civil, de todos os níveis — obras, saneamento, recursos hídricos, ambiental, barragens, geotecnia e infraestrutura. Prioridade: <strong>Catalão</strong>, depois <strong>Goiás</strong> e <strong>Brasil</strong>. Cada link foi aberto e conferido na data acima; ainda assim, confirme prazo e requisitos na página oficial antes de se candidatar.
 </div>
 
-<div class="vg-summary"><a href="#catalao"><b>15</b>Catalão e região</a><a href="#goias"><b>46</b>Goiás (e entorno do DF)</a><a href="#brasil"><b>21</b>Brasil: trainees e concursos</a><a href="#estagio"><b>23</b>Estágios</a></div>
+<div class="vg-summary"><a href="#catalao"><b>15</b>Catalão e região</a><a href="#goias"><b>46</b>Goiás (e entorno do DF)</a><a href="#brasil"><b>21</b>Brasil: trainees e concursos</a><a href="#estagio"><b>21</b>Estágios</a></div>
 
 <section class="vg-sec" id="catalao">
 <h2>Catalão e região</h2>
@@ -421,7 +421,7 @@ image_alt: "Boletim de Vagas de Engenharia Civil — 14/12/2026"
 <dl class="vg-meta"><div><dt>Local</dt><dd>Brasília/DF (presencial)</dd></div><div><dt>Nível / público</dt><dd>Assistente; experiência de 1 a 3 anos é diferencial</dd></div><div><dt>Regime / salário</dt><dd>CLT · salário não informado</dd></div><div><dt>Publicação</dt><dd>04/12/2026</dd></div></dl>
 <p><strong>Atividades:</strong> Gestão de projetos executivos (AutoCAD, Revit, Prevision) e análises técnicas em Excel.</p><p><strong>Requisitos:</strong> Graduação em Eng. Civil, AutoCAD e leitura de projetos; candidatos do DF e entorno.</p>
 <div class="vg-actions"><a class="vg-btn" href="https://br.linkedin.com/jobs/view/assistente-de-engenharia-projeto-executivo-at-bela-mares-incorpora%C3%A7%C3%B5es-4498290556" target="_blank" rel="noopener">Candidatar-se ↗</a></div>
-<p class="vg-note">Verificada em 07/12/2026.</p>
+<p class="vg-note">Verificada em 14/12/2026.</p>
 </article>
 <article class="vg-card">
 <header><h4>Assistente de Engenharia</h4><p class="vg-emp">Jobbol (cliente construtora)</p></header>
@@ -700,20 +700,6 @@ image_alt: "Boletim de Vagas de Engenharia Civil — 14/12/2026"
 <p class="vg-note">Verificada em 14/12/2026.</p>
 </article>
 <article class="vg-card">
-<header><span class="vg-badge">Governo de Goiás</span><h4>Estagiário(a) de Engenharia Civil</h4><p class="vg-emp">Secretaria de Estado da Economia de Goiás</p></header>
-<dl class="vg-meta"><div><dt>Local</dt><dd>Goiânia/GO (presencial)</dd></div><div><dt>Nível / público</dt><dd>Acima do 6º período de Eng. Civil</dd></div><div><dt>Regime / salário</dt><dd>Meio período; bolsa não informada</dd></div><div><dt>Publicação</dt><dd>18/11/2026</dd></div></dl>
-<p><strong>Atividades:</strong> Estágio em engenharia no Governo de Goiás.</p><p><strong>Requisitos:</strong> Proatividade e boa comunicação; currículo por e-mail.</p>
-<div class="vg-actions"><a class="vg-btn" href="https://br.linkedin.com/jobs/view/estagi%C3%A1rio-de-engenharia-4490458467" target="_blank" rel="noopener">Candidatar-se ↗</a><a class="vg-btn vg-btn-alt" href="mailto:genarq.economia@goias.gov.br">genarq.economia@goias.gov.br</a></div>
-<p class="vg-note">Verificada em 7/12/2026.</p>
-</article>
-<article class="vg-card">
-<header><h4>Estagiário(a) de Obra – Trancoso</h4><p class="vg-emp">EBM Desenvolvimento Imobiliário</p></header>
-<dl class="vg-meta"><div><dt>Local</dt><dd>Aparecida de Goiânia/GO</dd></div><div><dt>Nível / público</dt><dd>Cursando Eng. Civil, Arquitetura ou Técnico em Edificações</dd></div><div><dt>Regime / salário</dt><dd>Bolsa não informada · VR/VA, Wellhub</dd></div></dl>
-<p><strong>Atividades:</strong> Medições, diário de obra e controle de 5S e segurança.</p><p><strong>Requisitos:</strong> Matrícula em um dos cursos aceitos.</p>
-<div class="vg-actions"><a class="vg-btn" href="https://br.linkedin.com/jobs/view/estagi%C3%A1rio-de-obra-trancoso-at-ebm-incorporacoes-4476604139" target="_blank" rel="noopener">Candidatar-se ↗</a></div>
-<p class="vg-note">Verificada em 7/12/2026.</p>
-</article>
-<article class="vg-card">
 <header><span class="vg-badge">A partir do 3º semestre</span><h4>Estágio em Engenharia Civil</h4><p class="vg-emp">Zopone Engenharia</p></header>
 <dl class="vg-meta"><div><dt>Local</dt><dd>Brasília/DF</dd></div><div><dt>Nível / público</dt><dd>A partir do 3º semestre; não exige experiência</dd></div><div><dt>Regime / salário</dt><dd>Período integral; bolsa não informada; VT</dd></div><div><dt>Publicação</dt><dd>09/11/2026</dd></div></dl>
 <p><strong>Atividades:</strong> Acompanhamento de projetos, documentação técnica e atividades de campo.</p><p><strong>Requisitos:</strong> Noções de softwares de desenho.</p>
@@ -788,7 +774,7 @@ image_alt: "Boletim de Vagas de Engenharia Civil — 14/12/2026"
 <dl class="vg-meta"><div><dt>Local</dt><dd>Anápolis/GO (presencial, 8h–14h)</dd></div><div><dt>Nível / público</dt><dd>Superior em andamento; sem exigir experiência</dd></div><div><dt>Regime / salário</dt><dd>Ajuda de custo a combinar</dd></div><div><dt>Publicação</dt><dd>04/12/2026</dd></div></dl>
 <p><strong>Atividades:</strong> Planejamento de produção, desenhos e registros técnicos, padrões de qualidade (perfil industrial).</p><p><strong>Requisitos:</strong> Cursando Eng. Civil.</p>
 <div class="vg-actions"><a class="vg-btn" href="https://br.linkedin.com/jobs/view/estagi%C3%A1rio-na-%C3%A1rea-de-engenharia-civil-at-jobbol-4498257237" target="_blank" rel="noopener">Candidatar-se ↗</a></div>
-<p class="vg-note">Verificada em 07/12/2026.</p>
+<p class="vg-note">Verificada em 14/12/2026.</p>
 </article>
 <article class="vg-card">
 <header><span class="vg-badge">Órgão público</span><h4>Estágio Eng. Civil – Infraestrutura</h4><p class="vg-emp">Funed (Super Estágios)</p></header>
